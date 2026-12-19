@@ -85,3 +85,34 @@ Registro do que foi feito e decidido, em ordem. Entradas novas vão no fim.
 3. Tudo começa na **testnet**; a gravação final no Bitcoin só com aprovação explícita.
 
 **Pendências.** Conferir se os contratos de BRZ/BRLA/BRL1 têm função de congelar; medir disco livre do PC e da Oracle; saber o idioma das 12 palavras atuais.
+
+---
+
+## 19/12/2026 (12h11): Oracle adiada e o retrato das chaves atuais
+
+**Contexto.** O Robert pediu para **não mexer no disco da Oracle**: ela já está no gargalo. Fica para o futuro. Também passou os formatos de frase que a carteira de emergência precisa abrir (12 e 24 palavras, português e inglês).
+
+**O que foi feito.**
+- Teste: a biblioteca `@scure/bip39` valida e gera a semente das 4 combinações (12/24 × PT/EN); a lista em português não tem acentos.
+- `CARTEIRA-IMUTAVEL.md` e `ARMAZENAMENTO.md` atualizados: Oracle marcada como adiada em todo lugar.
+
+**Decisões.**
+1. **Oracle fora do plano por enquanto** (nem nó Bitcoin, nem guardião IPFS/torrent).
+2. Nó próprio, por ora, **só no PC** (Floresta, menos de 1 GB).
+3. A carteira de emergência passa a ter que: abrir frases de 12 e 24 palavras em PT e EN, detectar o idioma sozinha, mostrar os endereços de **todos os caminhos comuns** (Bitcoin 1/3/bc1q/bc1p e Polygon nos dois padrões de EVM) e aceitar senha extra (passphrase).
+4. **Regra de segurança:** as palavras **nunca** são digitadas em chat, site ou computador ligado à internet. Os testes do projeto usam só frases de teste públicas.
+
+**Pendências.** Disco livre do PC.
+
+---
+
+## 19/12/2026 (12h14): disco do PC, senha extra e uma correção de segurança
+
+**Contexto.** O Robert mostrou o disco do PC: **75,9 GB livres de 118 GB**. Ficou definido que a carteira de emergência precisa suportar **senha extra (passphrase)**.
+
+**Correção de segurança.** O repositório é **público**, e uma versão anterior deste diário trazia detalhes pessoais de segurança. Isso foi um erro: é informação útil para golpistas e ladrões. O texto foi trocado por requisitos genéricos, e, com aprovação do Robert, **o histórico do Git foi reescrito** para apagar as versões antigas. Regra criada: **nada sobre como/onde as chaves são guardadas entra no repositório.**
+
+**Decisões.**
+1. Floresta no PC: **cabe com folga** (precisa de menos de 1 GB; a primeira sincronização baixa a blockchain pela internet).
+2. Senha extra: **obrigatória** na carteira de emergência, com aviso de que qualquer diferença (maiúscula, espaço, acento) abre outra carteira, vazia.
+3. Novo requisito: **modo "conferir backup"**, offline, para testar uma cópia de backup antes de precisar dela.

@@ -67,6 +67,12 @@ Por que essa e não a completa:
 
 O Robert decidiu: **carteira de emergência para 2 frentes, o Bitcoin e o BRLS (xBRL)**. Regra do projeto: **"o saldo nunca pode parar"**. O foco é manter o bitcoin e os reais seguros, explorando todas as possibilidades com o que temos: o PC (fraquinho, mas vivo) e o servidor Oracle.
 
+**Atualização (19/12, 12h11):** a **Oracle fica de fora por enquanto**: o disco dela já está no gargalo. Nada de instalar nó nem guardião lá. Fica para o futuro.
+
+**Requisito de compatibilidade:** a carteira precisa abrir frases de **12 e de 24 palavras**, em **português e em inglês**, com ou sem senha extra (passphrase).
+
+> 🔒 **Regra do repositório (ele é público):** nada sobre **como, onde ou de que forma** o Robert guarda as chaves entra aqui. Só requisitos genéricos. Detalhes pessoais de segurança ficam fora do GitHub.
+
 ---
 
 ## 6. Mapa de riscos: o que pode fazer o saldo parar
@@ -76,7 +82,7 @@ O Robert decidiu: **carteira de emergência para 2 frentes, o Bitcoin e o BRLS (
 | Risco | O que acontece | Defesa |
 |---|---|---|
 | Apps, sites e lojas de app somem | Não dá para abrir a carteira | **Carteira de emergência gravada no Bitcoin** + 12 palavras guardadas |
-| Exploradores públicos caem (mempool.space etc.) | Não dá para ver saldo nem transmitir | **Nó próprio**: Floresta no PC e Bitcoin Core podado na Oracle (ver seção 7) |
+| Exploradores públicos caem (mempool.space etc.) | Não dá para ver saldo nem transmitir | **Nó próprio**: Floresta no PC (ver seção 7). A Oracle fica para depois |
 | Internet local cai | Não dá para transmitir daqui | A transação é assinada offline e sai como texto/QR, então dá para levar até qualquer lugar com internet |
 | **Perder as 12 palavras** | **Perde tudo, para sempre** | Backup físico (papel ou metal) em 2 lugares diferentes. Este é o risco **mais provável** de todos |
 
@@ -96,14 +102,14 @@ Resumo honesto: o **contrato do BRLS** não para; o que pode parar é a **rede P
 
 ---
 
-## 7. Infraestrutura própria: o que cabe no PC e na Oracle
+## 7. Infraestrutura própria: o que cabe no PC (e na Oracle, no futuro)
 
 | Peça | Onde | Requisitos (pesquisa 2026) | Cabe? |
 |---|---|---|---|
 | **Floresta** (nó Bitcoin com Utreexo, criado pela Vinteum, ONG brasileira) | PC fraquinho | Menos de 1 GB de disco e menos de 300 MB de RAM; valida tudo como um nó completo; tem servidor Electrum embutido | ✅ (confirmar disco livre do PC) |
-| **Bitcoin Core podado** (`prune=550`) | Oracle | ~12–16 GB de disco, 2–4 GB de RAM; 12–72 h para sincronizar; ~200 GB de download na primeira vez | ✅ (confirmar disco livre na Oracle) |
+| **Bitcoin Core podado** (`prune=550`) | Oracle | ~12–16 GB de disco, 2–4 GB de RAM; 12–72 h para sincronizar; ~200 GB de download na primeira vez | ⏸️ **Adiado**: o disco da Oracle já está no gargalo |
 | Nó Polygon completo | — | 32 GB de RAM, 8 núcleos, 4 TB de disco no mínimo | ❌ Não cabe em nenhum dos dois |
-| IPFS + torrent (guardiões dos arquivos) | PC e Oracle | Leve | ✅ |
+| IPFS + torrent (guardiões dos arquivos) | PC (Oracle adiada) | Leve | ✅ no PC |
 
 **Regra de ouro:** os servidores **nunca** guardam as chaves. Eles só olham (modo "somente leitura") e transmitem transações já assinadas.
 
@@ -111,11 +117,25 @@ Resumo honesto: o **contrato do BRLS** não para; o que pode parar é a **rede P
 
 ## 8. Requisitos da carteira de emergência
 
-1. **Compatível com as chaves que já existem.** A carteira do xBRL usa o padrão BIP-39 (12 palavras em português ou inglês) e o caminho `m/44'/60'/0'/0/0`. A de emergência precisa gerar **exatamente** os mesmos endereços (vai ser testado com vetores de teste).
-2. **Bitcoin:** endereços padrão (bc1q e bc1p, Taproot), para as mesmas 12 palavras funcionarem também em carteiras conhecidas (Sparrow, Electrum etc.). Atenção: muitas carteiras Bitcoin só aceitam palavras **em inglês**.
-3. **Assinar sem internet:** transferência de BTC, transferência de BRLS e o pedido `transferWithGas` (sem POL).
-4. **Transmitir por qualquer caminho:** nó próprio (Floresta/Core), RPCs públicos, ou exportar texto/QR.
-5. **Um arquivo HTML só**, ~40 KB comprimido, bibliotecas auditadas (`@noble`/`@scure`), código legível.
+1. **Abrir TODAS as frases que o Robert já tem.** Ele usa frases de **12 e 24 palavras**, em **português e inglês**. A carteira de emergência precisa aceitar as 4 combinações e descobrir o idioma sozinha. (Testado em 19/12: a biblioteca `@scure/bip39` valida e transforma em semente as 4 combinações; a lista em português não tem acentos.)
+2. **Mostrar os endereços de todos os caminhos comuns.** Cada carteira guarda o dinheiro num "caminho" diferente dentro da mesma frase. Como as frases vêm de carteiras diferentes, a de emergência mostra, **sem internet**, os endereços de todos os caminhos padrão, para o Robert reconhecer onde está o saldo:
+
+   | Rede | Caminho | Endereço começa com | Quem usa |
+   |---|---|---|---|
+   | Bitcoin | `m/44'/0'/0'` (BIP-44) | `1...` | carteiras antigas |
+   | Bitcoin | `m/49'/0'/0'` (BIP-49) | `3...` | carteiras de transição |
+   | Bitcoin | `m/84'/0'/0'` (BIP-84) | `bc1q...` | a maioria das carteiras atuais |
+   | Bitcoin | `m/86'/0'/0'` (BIP-86) | `bc1p...` | Taproot |
+   | Polygon/EVM | `m/44'/60'/0'/0/N` | `0x...` | carteira do xBRL, MetaMask e similares |
+   | Polygon/EVM | `m/44'/60'/N'/0/0` | `0x...` | Ledger Live e similares |
+
+3. **Senha extra (a "25ª palavra", passphrase do BIP-39).** Obrigatório suportar. Atenção: a senha extra é sensível a maiúsculas, minúsculas, espaços e acentos; qualquer diferença gera **outra carteira** (vazia), sem mensagem de erro.
+9. **Modo "conferir backup" (offline).** Digitar as palavras + senha extra e ver o primeiro endereço, para comparar com o endereço conhecido. Serve para testar se uma cópia de backup está certa **antes** de precisar dela.
+4. **Compatível com a carteira do xBRL** (`m/44'/60'/0'/0/0`): mesmas palavras, mesmos endereços, comprovado com vetores de teste.
+5. **Atenção com frases em português no Bitcoin:** muitas carteiras Bitcoin conhecidas só aceitam palavras **em inglês**. Por isso a carteira de emergência é importante: ela abre as frases em português que essas carteiras talvez não abram.
+6. **Assinar sem internet:** transferência de BTC, transferência de BRLS e o pedido `transferWithGas` (sem POL).
+7. **Transmitir por qualquer caminho:** nó próprio (Floresta no PC), RPCs públicos, ou exportar texto/QR.
+8. **Um arquivo HTML só**, ~40 KB comprimido, bibliotecas auditadas (`@noble`/`@scure`), código legível.
 
 ---
 
@@ -127,13 +147,14 @@ Resumo honesto: o **contrato do BRLS** não para; o que pode parar é a **rede P
 | 1 | Carteira de emergência v0 em HTML único, testada **desconectada da internet** | Testnet (Bitcoin signet/testnet e Polygon Amoy) |
 | 2 | Vetores de teste: mesmas palavras → mesmos endereços que a carteira do xBRL e que carteiras Bitcoin conhecidas | — |
 | 3 | Gravar a v0 como inscrição pelo laboratório do xBRL | Testnet |
-| 4 | Nós próprios: Floresta no PC, Bitcoin Core podado na Oracle | Mainnet (somente leitura) |
+| 4 | Nó próprio: Floresta no PC (Oracle adiada) | Mainnet (somente leitura) |
 | 5 | Gravar a versão final no Bitcoin de verdade (**só com aprovação explícita do Robert**) | Mainnet |
 
 ---
 
 ## 10. Perguntas em aberto
 
-1. Quanto disco livre tem o PC e a Oracle? (Define onde roda cada nó.)
-2. Hoje suas 12 palavras estão em português ou em inglês?
-3. Você já tem um backup físico das 12 palavras (papel/metal) guardado fora de casa?
+1. ~~Disco livre do PC~~: respondido em 19/12, há espaço de sobra para o Floresta.
+
+~~Formatos de frase~~: respondido (ver requisitos).
+~~Disco da Oracle~~: adiado, a Oracle fica de fora por enquanto.

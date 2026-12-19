@@ -27,7 +27,7 @@ Ou seja: **alguém precisa ficar ligado guardando**. Isso bate de frente com a r
 |---|---|---|---|
 | **1. Âncora** | Bitcoin | O "cartão de identidade" de cada arquivo: SHA-256, CID do IPFS, hash do torrent, nome, data. E o **arquivo inteiro** só para coisas pequenas e críticas (o decodificador, a carteira de emergência) | Nunca some, ninguém apaga. Funciona como índice e prova |
 | **2. Cópias** | IPFS + torrent | O arquivo inteiro (comprimido) | Barato. Vários guardiões ao mesmo tempo |
-| **3. Guardiões** | Seu PC, seu servidor Oracle (já está ligado 24/7), um serviço de pinning gratuito, amigos | Fixam/semeiam as cópias | Se um cair, os outros seguram. Nenhum é ponto único de falha, porque a âncora diz o que procurar e como conferir |
+| **3. Guardiões** | Seu PC, um serviço de pinning gratuito, amigos (e, no futuro, o servidor Oracle: **adiado em 19/12**, o disco dela já está no gargalo) | Fixam/semeiam as cópias | Se um cair, os outros seguram. Nenhum é ponto único de falha, porque a âncora diz o que procurar e como conferir |
 
 **Opcional:** Arweave, uma rede em que se paga **uma vez** para guardar "para sempre" (o preço varia; o ArDrive cita uma faixa de US$ 3 a 8 por GB). Para os seus códigos, que comprimem para poucos MB, seriam centavos. É uma camada extra, não substitui as outras.
 
@@ -53,6 +53,6 @@ Ou seja: **alguém precisa ficar ligado guardando**. Isso bate de frente com a r
 
 ## 4. Perguntas em aberto
 
-1. Topa usar o servidor Oracle como um dos guardiões (IPFS + torrent)? Ele já está ligado; aqui ele vira **um** dos guardiões, não o único.
+1. ~~Usar a Oracle como guardiã~~: **adiado** (19/12). O disco dela já está no gargalo.
 2. Usar um serviço de pinning gratuito como guardião extra é aceitável, sabendo que é uma empresa?
 3. Arweave entra ou fica de fora?
