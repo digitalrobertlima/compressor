@@ -24,3 +24,25 @@ Registro do que foi feito e decidido, em ordem. Entradas novas vão no fim.
 6. **A primeira versão não grava na blockchain**: gera o arquivo e mostra o custo. Assinar transação fica para depois.
 
 **Próximo passo.** Medir com PDFs reais (começando pelo de 179 KB do Robert) e responder às perguntas em aberto da seção 6 da estratégia.
+
+---
+
+## 19/12/2026 (tarde): primeiro arquivo real, o cartaz da pesquisa
+
+**Contexto.** O Robert testou o laboratório de inscrições do xBRL na testnet com o `cartaz.pdf` (181 KB). O "miniaturizador" (brotli direto) só levou a 124,3 KB, ~31 mil sats, ~R$ 82 na rede de verdade. Achou caro para um PDF. Disse que **quer guardar o arquivo íntegro**, que a meta é **guardar coisas**, e que ainda não sabe do que topa abrir mão. Pediu para documentar isso também.
+
+**O que foi feito.**
+- Raio-x do PDF: o grosso é o desenho da página 1 (texto, QR em vetor e uma textura de ~10 mil retângulos minúsculos), fontes e um emoji em bitmap.
+- Teste de recompressão bit a bit com zlib padrão: falhou nos 5 maiores streams (o Chrome usa um zlib próprio).
+- **Prova de conceito com preflate-rs** (`experimentos/preflate-poc/`): PDF → pacote → PDF de volta com **SHA-256 idêntico**. Pacote com brotli: **63.463 B** (metade dos 124 KB do laboratório).
+- Testes com perda: virar imagem (55 KB, ruim e borrado), tirar a textura (não ajudou).
+- Medição da "receita" (o HTML/CSS/JS que gera o cartaz no repo xBRL): 2,2 KB a 18,8 KB.
+- Novo documento: `docs/INTEGRIDADE.md` (os 5 significados de "íntegro" e uma proposta de política).
+
+**Decisões.**
+1. "Íntegro" passa a ter 5 níveis com nome (A idêntico, B visual, C receita, D conteúdo, E prova).
+2. **O nível A via preflate vira o caminho principal** para PDFs gerados no computador.
+3. Uma política de guarda foi **proposta** (não decidida): hash para tudo, arquivo idêntico só para o que importa.
+4. O PDF do cartaz **não foi** colocado no repo; só o hash dele está registrado.
+
+**Pendências.** Licença LGPL do `cabac` (dependência do preflate), compilar para WebAssembly, testar com PDF escaneado/foto.

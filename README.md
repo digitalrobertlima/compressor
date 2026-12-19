@@ -26,12 +26,13 @@ Uma página web **100% no navegador** (sem servidor, sem upload para lugar nenhu
 | Arquivo | O que tem |
 |---|---|
 | [docs/ESTRATEGIA.md](docs/ESTRATEGIA.md) | A estratégia completa: limites da física da informação, a escada de compressão, custos no Bitcoin e a arquitetura |
+| [docs/INTEGRIDADE.md](docs/INTEGRIDADE.md) | O que significa guardar "íntegro", do que dá para abrir mão, e o estudo de caso do cartaz (181 KB → 63 KB idêntico) |
 | [docs/DIARIO.md](docs/DIARIO.md) | Diário de bordo: o que foi feito e decidido, dia a dia |
 | [experimentos/](experimentos/) | Scripts das medições reais citadas na documentação |
 
 ## Status
 
-Fase 0: documentação e pesquisa. Ainda não há código da página.
+Fase 0: documentação e pesquisa. Ainda não há código da página, mas já existe uma prova de conceito que comprime o PDF real do cartaz de 181 KB para 63 KB e devolve o arquivo idêntico (mesmo SHA-256).
 
 ## Licença
 

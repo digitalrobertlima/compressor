@@ -38,7 +38,7 @@ A ideia central: a página tenta cada degrau, do que não perde nada até o que 
 
 | Degrau | Nome | O que faz | Perde o quê? | Ganho típico |
 |---|---|---|---|---|
-| 0 | **Sem perda (bit a bit)** | Descomprime os streams do PDF e recomprime tudo junto com um algoritmo mais forte (brotli/xz/zstd). Guarda os parâmetros para reconstruir o arquivo **idêntico byte a byte** (técnica do projeto *precomp*) | Nada | 10% a 60%, depende muito do PDF |
+| 0 | **Sem perda (bit a bit)** | Descomprime os streams do PDF e recomprime tudo junto com um algoritmo mais forte (brotli/xz/zstd). Guarda as correções para reconstruir o arquivo **idêntico byte a byte** (técnica *preflate*, testada: ver INTEGRIDADE.md) | Nada | 10% a 60%; no cartaz real, 181 KB → 63 KB (−65%) |
 | 1 | **Sem perda visual** | Remove metadados, objetos duplicados, fontes repetidas; reorganiza em object streams | Nada que se veja (o arquivo não é mais idêntico byte a byte) | 5% a 30% extra |
 | 2 | **Perda controlada** | Reduz resolução das imagens, troca para tons de cinza, usa JBIG2 para preto e branco, recorta fontes só para as letras usadas | Qualidade das imagens | Enorme em PDF com foto/scan |
 | 3 | **Semântico** | Joga o PDF fora e guarda só **o texto + estrutura mínima** (títulos, parágrafos, tabelas) num formato próprio comprimido. O documento é "redesenhado" na hora de abrir | Fonte, layout exato, imagens | ~1 KB por página de texto |
