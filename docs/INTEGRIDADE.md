@@ -76,7 +76,13 @@ Código da prova de conceito: [`experimentos/preflate-poc/`](../experimentos/pre
 
 ### 3.2 Cuidados antes de levar isso para a página
 
-- **Licença:** o `preflate-rs` é Apache-2.0, mas depende do `cabac`, que é **LGPL-3.0**. O projeto é MIT. Antes de embutir, decidir: usar assim mesmo (LGPL permite, com regras), trocar a dependência (existe um fork sem o cabac, o `zthaw-preflate`) ou escrever a nossa.
+- **Licença (decidido em 19/12/2026: nada que prejudique o MIT):** o `preflate-rs` (Microsoft) é Apache-2.0, mas depende do `cabac`, que é **LGPL-3.0-or-later**, e essa dependência não é opcional. Embutir LGPL num arquivo WebAssembly único traz obrigações (permitir trocar a biblioteca), então **fica descartado**. Opções que restam:
+  | Opção | Licença | Situação |
+  |---|---|---|
+  | `zthaw-preflate` 0.7.6 ("preflate-rs sem o cabac") | Apache-2.0 | Publicado por um terceiro desconhecido. **Precisa de auditoria antes de qualquer uso**; a compilação dele foi bloqueada pelas regras de segurança do ambiente de trabalho em 19/12 |
+  | **Fazer o nosso fork do `preflate-rs`**, trocando só o codificador `cabac` por um próprio simples | Apache-2.0 (código da Microsoft) + MIT (nosso) | **Recomendado.** As correções do cartaz têm só 3 KB e depois passam pelo brotli, então um codificador simples custa pouco tamanho |
+  
+  Apache-2.0 é compatível com um projeto MIT: basta manter o aviso de licença e o arquivo NOTICE do código original.
 - **Navegador:** é Rust, então dá para compilar para WebAssembly. Precisa testar tamanho e velocidade.
 - **Decodificador eterno:** quem for abrir daqui a 20 anos vai precisar do "desfazedor" (brotli + preflate). Ele precisa ser gravado uma vez na blockchain também (ver ESTRATEGIA.md, seção 4).
 

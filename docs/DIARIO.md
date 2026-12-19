@@ -116,3 +116,17 @@ Registro do que foi feito e decidido, em ordem. Entradas novas vão no fim.
 1. Floresta no PC: **cabe com folga** (precisa de menos de 1 GB; a primeira sincronização baixa a blockchain pela internet).
 2. Senha extra: **obrigatória** na carteira de emergência, com aviso de que qualquer diferença (maiúscula, espaço, acento) abre outra carteira, vazia.
 3. Novo requisito: **modo "conferir backup"**, offline, para testar uma cópia de backup antes de precisar dela.
+
+---
+
+## 19/12/2026 (noite): licença do preflate e nascimento da carteira-sos
+
+**Contexto.** O Robert pediu para resolver as pendências de licença ("não podemos usar nada que prejudique nossa MIT") e criou o repositório [`carteira-sos`](https://github.com/digitalrobertlima/carteira-sos) para a carteira de emergência.
+
+**O que foi feito.**
+- Licença do preflate: confirmado que o `cabac` (LGPL-3.0-or-later) é dependência obrigatória do `preflate-rs`. Encontrado o fork `zthaw-preflate` (Apache-2.0, sem cabac), mas ele é de um terceiro desconhecido; a compilação foi bloqueada pelas regras de segurança do ambiente, então ele não foi testado.
+- A carteira de emergência passou a viver no repositório próprio `carteira-sos`; a versão 0.1 (só leitura) foi construída e testada lá. O diário dela fica em `carteira-sos/docs/DIARIO.md`.
+
+**Decisões.**
+1. **LGPL descartado** no compressor. Caminho recomendado: fork próprio do `preflate-rs` trocando o codificador `cabac` por um simples (Apache-2.0 + MIT).
+2. `zthaw-preflate` só depois de auditoria do código.
