@@ -46,3 +46,22 @@ Registro do que foi feito e decidido, em ordem. Entradas novas vão no fim.
 4. O PDF do cartaz **não foi** colocado no repo; só o hash dele está registrado.
 
 **Pendências.** Licença LGPL do `cabac` (dependência do preflate), compilar para WebAssembly, testar com PDF escaneado/foto.
+
+---
+
+## 19/12/2026 (meio-dia): o que guardar, onde guardar, e a carteira imutável
+
+**Contexto.** O Robert respondeu que quer guardar principalmente **coisas feitas no computador**: códigos, páginas web, ferramentas, PWAs e APKs. Gosta da ideia de IPFS e torrent, mas não sabe como direcionar. Logo depois trouxe o objetivo concreto: **gravar no Bitcoin uma carteira imutável**, que funcione "se todos os apps do mundo falharem", como o desenvolvedor que gravou um modelo de linguagem no Bitcoin.
+
+**O que foi feito.**
+- Pesquisa: IPFS só mantém o que alguém fixa (pinning); torrent só vive com quem semeia; torrent v2 usa SHA-256 por arquivo; Arweave cobra uma vez só; caso Brok (modelo de 8,2 MB em 65 inscrições, 14/12/2026).
+- Medição no repo xBRL: código 6,1 MB → 1,43 MB; carteira PWA 1,1 MB → 277 KB; mídia quase não comprime.
+- Medição de uma carteira de emergência mínima com bibliotecas auditadas (noble/scure): **31,7 KB** comprimida.
+- Novos documentos: `docs/ARMAZENAMENTO.md` e `docs/CARTEIRA-IMUTAVEL.md`.
+
+**Decisões (propostas, aguardando o Robert).**
+1. Guardar em 3 camadas: Bitcoin como âncora/índice, IPFS + torrent como cópias, vários guardiões (PC, servidor Oracle, pinning gratuito).
+2. No Bitcoin, gravar inteira só uma **carteira de emergência** (~40 KB, ~R$ 27), não a carteira completa (~R$ 182).
+3. A carteira de emergência assina offline e entrega a transação por texto/QR para qualquer nó.
+
+**Pendências.** Escolher a(s) rede(s) da carteira de emergência; decidir os guardiões; medir um APK real.

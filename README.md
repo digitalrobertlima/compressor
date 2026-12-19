@@ -27,6 +27,8 @@ Uma página web **100% no navegador** (sem servidor, sem upload para lugar nenhu
 |---|---|
 | [docs/ESTRATEGIA.md](docs/ESTRATEGIA.md) | A estratégia completa: limites da física da informação, a escada de compressão, custos no Bitcoin e a arquitetura |
 | [docs/INTEGRIDADE.md](docs/INTEGRIDADE.md) | O que significa guardar "íntegro", do que dá para abrir mão, e o estudo de caso do cartaz (181 KB → 63 KB idêntico) |
+| [docs/ARMAZENAMENTO.md](docs/ARMAZENAMENTO.md) | Onde guardar: Bitcoin como âncora, IPFS e torrent como cópias, e quem fica guardando |
+| [docs/CARTEIRA-IMUTAVEL.md](docs/CARTEIRA-IMUTAVEL.md) | Proposta de uma carteira de emergência gravada no Bitcoin (~40 KB) |
 | [docs/DIARIO.md](docs/DIARIO.md) | Diário de bordo: o que foi feito e decidido, dia a dia |
 | [experimentos/](experimentos/) | Scripts das medições reais citadas na documentação |
 
