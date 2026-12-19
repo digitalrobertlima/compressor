@@ -65,3 +65,23 @@ Registro do que foi feito e decidido, em ordem. Entradas novas vão no fim.
 3. A carteira de emergência assina offline e entrega a transação por texto/QR para qualquer nó.
 
 **Pendências.** Escolher a(s) rede(s) da carteira de emergência; decidir os guardiões; medir um APK real.
+
+---
+
+## 19/12/2026 (12h): a carteira de emergência ganha alvo — Bitcoin + BRLS
+
+**Contexto.** O Robert decidiu que a carteira de emergência serve a **duas frentes: o Bitcoin e o BRLS**. Regra: **o saldo nunca pode parar**. Foco em manter o bitcoin e os reais seguros, explorando todas as possibilidades com o PC (fraquinho, mas vivo) e a Oracle. Reforçou que toda a jornada deve ficar documentada no repo.
+
+**O que foi feito.**
+- Leitura dos contratos do xBRL: o token **não tem** blacklist, pausa nem upgrade; só a Reserva e o Cofre emitem; ninguém queima saldo alheio. Existe `transferWithGas` (transferir sem POL).
+- Leitura da carteira do xBRL: BIP-39 (português ou inglês), caminho `m/44'/60'/0'/0/0`.
+- Lastro da Reserva: BRZ (Transfero), BRLA (Avenia), BRL1. São emitidos por empresas, então o resgate depende delas.
+- Pesquisa de nós próprios: Bitcoin Core podado (~12–16 GB) e Floresta (<1 GB, <300 MB RAM) cabem; nó Polygon (32 GB RAM, 4 TB) não cabe.
+- `docs/CARTEIRA-IMUTAVEL.md` ganhou: decisão, mapa de riscos, infraestrutura, requisitos e fases.
+
+**Decisões.**
+1. Carteira de emergência para **Bitcoin + BRLS**, compatível com as 12 palavras atuais.
+2. Servidores (PC/Oracle) **nunca** guardam chaves: só observam e transmitem.
+3. Tudo começa na **testnet**; a gravação final no Bitcoin só com aprovação explícita.
+
+**Pendências.** Conferir se os contratos de BRZ/BRLA/BRL1 têm função de congelar; medir disco livre do PC e da Oracle; saber o idioma das 12 palavras atuais.

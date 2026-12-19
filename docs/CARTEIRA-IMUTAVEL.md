@@ -63,8 +63,77 @@ Por que essa e não a completa:
 
 ---
 
-## 5. Perguntas em aberto
+## 5. Decisão de 19/12/2026
 
-1. A carteira de emergência deve servir para **Polygon/xBRL**, para **Bitcoin**, ou para os dois?
-2. A ideia da carteira de emergência (em vez da completa) faz sentido para você?
-3. Antes de ir para a rede real, gravamos primeiro na **testnet** pelo seu laboratório, certo?
+O Robert decidiu: **carteira de emergência para 2 frentes, o Bitcoin e o BRLS (xBRL)**. Regra do projeto: **"o saldo nunca pode parar"**. O foco é manter o bitcoin e os reais seguros, explorando todas as possibilidades com o que temos: o PC (fraquinho, mas vivo) e o servidor Oracle.
+
+---
+
+## 6. Mapa de riscos: o que pode fazer o saldo parar
+
+### 6.1 Bitcoin
+
+| Risco | O que acontece | Defesa |
+|---|---|---|
+| Apps, sites e lojas de app somem | Não dá para abrir a carteira | **Carteira de emergência gravada no Bitcoin** + 12 palavras guardadas |
+| Exploradores públicos caem (mempool.space etc.) | Não dá para ver saldo nem transmitir | **Nó próprio**: Floresta no PC e Bitcoin Core podado na Oracle (ver seção 7) |
+| Internet local cai | Não dá para transmitir daqui | A transação é assinada offline e sai como texto/QR, então dá para levar até qualquer lugar com internet |
+| **Perder as 12 palavras** | **Perde tudo, para sempre** | Backup físico (papel ou metal) em 2 lugares diferentes. Este é o risco **mais provável** de todos |
+
+Enquanto a rede Bitcoin existir e você tiver as 12 palavras, o saldo **não para**.
+
+### 6.2 BRLS (xBRL na Polygon)
+
+| Risco | O que acontece | Defesa |
+|---|---|---|
+| Alguém congelar o saldo | **Não é possível.** Conferido no código (`contracts/src/xBRL.sol`): sem blacklist, sem pausa, sem proxy/upgrade, e ninguém queima saldo alheio | Já resolvido no contrato |
+| Sem POL para pagar o gás | Não dá para transferir | O xBRL tem `transferWithGas`: você **assina** um pedido offline e qualquer pessoa com POL envia, recebendo a taxa em xBRL. A carteira de emergência precisa saber assinar esse pedido |
+| Os RPCs públicos caem | Não dá para ver saldo nem transmitir | Carteira com **lista de vários RPCs** + campo para colar qualquer RPC + transação assinada exportável |
+| **A rede Polygon inteira para** | **Saldo parado até a rede voltar.** Nenhuma carteira resolve isso | Risco aceito ou mitigado no projeto xBRL (ex.: versão em outra rede). **Não dá para rodar um nó Polygon próprio**: a Polygon pede 32 GB de RAM e 4 TB de disco no mínimo |
+| **O lastro (BRZ, BRLA, BRL1) é emitido por empresas** | O BRLS circula livre, mas o resgate em reais depende dessas empresas e dos contratos delas | A carteira não resolve. Precisa ser tratado no projeto xBRL (diversificar lastro, o CofreCripto com lastro cripto já ajuda). **Pendência: conferir no contrato de cada lastro se ele tem função de congelar** |
+
+Resumo honesto: o **contrato do BRLS** não para; o que pode parar é a **rede Polygon** e o **resgate do lastro**.
+
+---
+
+## 7. Infraestrutura própria: o que cabe no PC e na Oracle
+
+| Peça | Onde | Requisitos (pesquisa 2026) | Cabe? |
+|---|---|---|---|
+| **Floresta** (nó Bitcoin com Utreexo, criado pela Vinteum, ONG brasileira) | PC fraquinho | Menos de 1 GB de disco e menos de 300 MB de RAM; valida tudo como um nó completo; tem servidor Electrum embutido | ✅ (confirmar disco livre do PC) |
+| **Bitcoin Core podado** (`prune=550`) | Oracle | ~12–16 GB de disco, 2–4 GB de RAM; 12–72 h para sincronizar; ~200 GB de download na primeira vez | ✅ (confirmar disco livre na Oracle) |
+| Nó Polygon completo | — | 32 GB de RAM, 8 núcleos, 4 TB de disco no mínimo | ❌ Não cabe em nenhum dos dois |
+| IPFS + torrent (guardiões dos arquivos) | PC e Oracle | Leve | ✅ |
+
+**Regra de ouro:** os servidores **nunca** guardam as chaves. Eles só olham (modo "somente leitura") e transmitem transações já assinadas.
+
+---
+
+## 8. Requisitos da carteira de emergência
+
+1. **Compatível com as chaves que já existem.** A carteira do xBRL usa o padrão BIP-39 (12 palavras em português ou inglês) e o caminho `m/44'/60'/0'/0/0`. A de emergência precisa gerar **exatamente** os mesmos endereços (vai ser testado com vetores de teste).
+2. **Bitcoin:** endereços padrão (bc1q e bc1p, Taproot), para as mesmas 12 palavras funcionarem também em carteiras conhecidas (Sparrow, Electrum etc.). Atenção: muitas carteiras Bitcoin só aceitam palavras **em inglês**.
+3. **Assinar sem internet:** transferência de BTC, transferência de BRLS e o pedido `transferWithGas` (sem POL).
+4. **Transmitir por qualquer caminho:** nó próprio (Floresta/Core), RPCs públicos, ou exportar texto/QR.
+5. **Um arquivo HTML só**, ~40 KB comprimido, bibliotecas auditadas (`@noble`/`@scure`), código legível.
+
+---
+
+## 9. Fases
+
+| Fase | O quê | Rede |
+|---|---|---|
+| 0 | Documentação e pesquisa (este documento) | — |
+| 1 | Carteira de emergência v0 em HTML único, testada **desconectada da internet** | Testnet (Bitcoin signet/testnet e Polygon Amoy) |
+| 2 | Vetores de teste: mesmas palavras → mesmos endereços que a carteira do xBRL e que carteiras Bitcoin conhecidas | — |
+| 3 | Gravar a v0 como inscrição pelo laboratório do xBRL | Testnet |
+| 4 | Nós próprios: Floresta no PC, Bitcoin Core podado na Oracle | Mainnet (somente leitura) |
+| 5 | Gravar a versão final no Bitcoin de verdade (**só com aprovação explícita do Robert**) | Mainnet |
+
+---
+
+## 10. Perguntas em aberto
+
+1. Quanto disco livre tem o PC e a Oracle? (Define onde roda cada nó.)
+2. Hoje suas 12 palavras estão em português ou em inglês?
+3. Você já tem um backup físico das 12 palavras (papel/metal) guardado fora de casa?
